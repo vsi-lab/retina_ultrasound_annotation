@@ -152,12 +152,23 @@ def main():
             #
             # --- Predicted id mask for this sample ---
             pred_ids = torch.argmax(lo, dim=1)[0].detach().cpu().numpy().astype(np.uint8)
+            gt_np = msk[j].detach().cpu().numpy()
+            # gt_np.shape is either (H, W) or (1, H, W)
 
+            if gt_np.ndim == 3:  # (1, H, W) -> (H, W)
+                gt_ids = gt_np[0]
+            else:  # already (H, W)
+                gt_ids = gt_np
+
+            # ensure uint8 (or uint16 if you want)
+            gt_ids = gt_ids.astype(np.uint8)
+
+            # print("gt_ids shape:", gt_ids.shape)  # should print (512, 512)
             # (A) Sanity check: class histogram of the prediction
             #     Comment out after a quick run if too chatty.
             uniq, cnt = np.unique(pred_ids, return_counts=True)
-            print(f"[gt ] {Path(ds.df.iloc[global_idx].image_path).name} | {_hist_str(gt_np)}")
-            print(f"[pred] {Path(ip).name} | " + " ".join(f"{int(u)}:{int(c)}" for u, c in zip(uniq, cnt)))
+            # print(f"[gt ] {Path(ds.df.iloc[global_idx].image_path).name} | {_hist_str(gt_np)}")
+            # print(f"[pred] {Path(ip).name} | " + " ".join(f"{int(u)}:{int(c)}" for u, c in zip(uniq, cnt)))
 
             # (B) Dump predictions as images (ids + colorized)
             #     File name references the original image path.
@@ -167,13 +178,18 @@ def main():
             except Exception:
                 safe_name = Path(ip).name
 
-            pred_ids_dir = out_dir / "pred_ids"
+            pred_ids_dir = out_dir / "mask_pre"
+            m_gt_dir = out_dir / "mask_gt"
             pred_viz_dir = out_dir / "pred_viz"
             pred_ids_dir.mkdir(parents=True, exist_ok=True)
+            m_gt_dir.mkdir(parents=True, exist_ok=True)
             pred_viz_dir.mkdir(parents=True, exist_ok=True)
 
             # Save raw id map (grayscale PNG)
-            cv2.imwrite(str(pred_ids_dir / f"{safe_name}_pred_ids.png"), pred_ids)
+            cv2.imwrite(str(pred_ids_dir / f"{safe_name}.png"), pred_ids)
+            cv2.imwrite(str(m_gt_dir / f"{safe_name}.png"), gt_ids)
+
+
 
             # Save colorized visualization (uses your vis_usg.colorize_ids)
             pred_color = colorize_ids(pred_ids, id2color)  # HxWx3 (BGR) from your helper
