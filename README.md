@@ -174,6 +174,25 @@ pretrained encoder weights, so they need network access.
 
 ---
 
+## Citation
+
+This work was presented at ARVO 2026:
+
+> S. Verma, E. Lee, F. Murati, and I. Kozak, *Transformer-Based Segmentation of Retina
+> and Choroid in Ophthalmic Ultrasound*, ARVO Annual Meeting, 2026 (abstract).
+
+```bibtex
+@inproceedings{verma2026usg,
+  title     = {Transformer-Based Segmentation of Retina and Choroid in Ophthalmic Ultrasound},
+  author    = {Verma, Saurav and Lee, Eungjoo and Murati, Felipe and Kozak, Igor},
+  booktitle = {ARVO Annual Meeting},
+  year      = {2026},
+  note      = {Abstract}
+}
+```
+
+---
+
 ## References
 
 - *Automated Detection of Retinal Detachment Using Deep Learning-Based Segmentation on
@@ -186,3 +205,9 @@ pretrained encoder weights, so they need network access.
   [Code](https://github.com/openmedlab/USFM)
 - A. Buslaev et al., *Albumentations: Fast and Flexible Image Augmentations*,
   Information, 2020. [albumentations.ai](https://albumentations.ai)
+
+---
+
+## License
+
+[MIT](LICENSE).
