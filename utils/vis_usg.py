@@ -4,6 +4,7 @@ import cv2
 import torch
 from pathlib import Path
 from training.metrics import per_class_dice_from_logits
+from utils.redact import mask_scanner_header
 
 def _rgb_to_bgr(col):
     # col is (R,G,B) from meta.json; OpenCV needs (B,G,R)
@@ -142,6 +143,7 @@ def save_preview_panel(out_path: Path, img_t, gt_t, logits_t, cfg, meta_json=Non
     else:
         left_gray = (img_t[0].cpu().numpy() * 255).astype(np.uint8)
 
+    left_gray = mask_scanner_header(left_gray)  # drop the device header (patient name, ID, date)
     left_bgr = cv2.cvtColor(left_gray, cv2.COLOR_GRAY2BGR)
     H0, W0   = left_bgr.shape[:2]
 

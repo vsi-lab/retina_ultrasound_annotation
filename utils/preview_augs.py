@@ -9,6 +9,7 @@ import yaml
 from utils.paths import resolve_under_root_cfg
 
 from utils.usg_transforms import representative_params, apply_geom, apply_photo, AugParams
+from utils.redact import mask_scanner_header
 
 """
 Preview panel now includes ALL training augs:
@@ -192,8 +193,9 @@ def main():
         mpath = str(resolve_under_root_cfg(cfg,df.iloc[i].mask_path).as_posix())
         stem  = pathlib.Path(ipath).stem
 
-        img = load_gray_unchanged(ipath)
-        msk_png = load_mask_png(mpath)
+        # Black out the device header (patient name, ID, exam date) before drawing.
+        img = mask_scanner_header(load_gray_unchanged(ipath))
+        msk_png = mask_scanner_header(load_mask_png(mpath))
 
         # Row 1: ORIGINAL (unaltered)
         row1 = row_pair(
@@ -218,7 +220,7 @@ def main():
         p_rot = _with(base_p, rot_deg=float(rot_rep), shear_deg=0.0, scale=1.0, tx_frac=0.0, ty_frac=0.0, hflip=False)
         img_r, msk_r = apply_geom(img, msk_png, p_rot)
         row3 = row_pair(
-            put_title(to_bgr(img_r), f"rotate: {rot_rep:+.1f}°"),
+            put_title(to_bgr(img_r), f"rotate: {rot_rep:+.1f} deg"),
             put_title(msk_r, "mask (rotated)")
         )
 
@@ -226,7 +228,7 @@ def main():
         p_sh = _with(base_p, rot_deg=0.0, shear_deg=float(shear_rep), scale=1.0, tx_frac=0.0, ty_frac=0.0, hflip=False)
         img_s, msk_s = apply_geom(img, msk_png, p_sh)
         row4 = row_pair(
-            put_title(to_bgr(img_s), f"shear: {shear_rep:+.1f}°"),
+            put_title(to_bgr(img_s), f"shear: {shear_rep:+.1f} deg"),
             put_title(msk_s, "mask (sheared)")
         )
 
@@ -242,7 +244,7 @@ def main():
         p_sc = _with(base_p, scale=float(scale_rep), rot_deg=0.0, shear_deg=0.0, tx_frac=0.0, ty_frac=0.0, hflip=False)
         img_sc, msk_sc = apply_geom(img, msk_png, p_sc)
         row6 = row_pair(
-            put_title(to_bgr(img_sc), f"scale: ×{scale_rep:.3f}"),
+            put_title(to_bgr(img_sc), f"scale: x{scale_rep:.3f}"),
             put_title(msk_sc, "mask (scaled)")
         )
 
@@ -260,7 +262,7 @@ def main():
         p_sp = _with(base_p, speckle_sigma=sigma, gamma_min=1.0, gamma_max=1.0)
         img_sp = apply_photo(img, p_sp)
         row8 = row_pair(
-            put_title(to_bgr(img_sp), f"speckle σ={sigma:.3f} (multiplicative)"),
+            put_title(to_bgr(img_sp), f"speckle sigma={sigma:.3f} (multiplicative)"),
             put_title(msk_png, "mask (unchanged)")
         )
 

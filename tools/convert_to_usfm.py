@@ -12,9 +12,9 @@ END  = "\033[0m"
 """
 # save as tools/convert_to_usfm.py (or anywhere)
 python tools/convert_to_usfm.py \
-  --work_dir "/Users/saurav1/python/masters/arizona/2nd/fall/retina_ultrasound_annotation/work_dir" \
+  --work_dir "work_dir" \
   --dataset retina_usg \
-  --out_dir "/Users/saurav1/python/masters/arizona/2nd/fall/retina_ultrasound_annotation/work_dir/USFM_datasets_Cls"
+  --out_dir "work_dir/USFM_datasets_Cls"
 """
 
 

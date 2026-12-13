@@ -3,8 +3,8 @@ import glob, os, cv2, numpy as np, torch
 from training.metrics import per_class_dice_from_logits
 
 NUM_CLASSES = 5          # 0=bg, 1..4 = VH/retina/ON/choroid
-PRED_DIR = "/Users/saurav1/python/masters/arizona/2nd/fall/retina_ultrasound_annotation/work_dir/USFMSuperVit_test_dice0.739/mask_pre"
-GT_DIR   = "/Users/saurav1/python/masters/arizona/2nd/fall/retina_ultrasound_annotation/work_dir/USFMSuperVit_test_dice0.739/mask_gt"
+PRED_DIR = "work_dir/USFMSuperVit_test_dice0.739/mask_pre"
+GT_DIR   = "work_dir/USFMSuperVit_test_dice0.739/mask_gt"
 
 per_class_overall = {c: [] for c in range(NUM_CLASSES)}
 per_class_present = {c: [] for c in range(NUM_CLASSES)}

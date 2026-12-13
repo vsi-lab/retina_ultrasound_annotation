@@ -3,7 +3,8 @@ import argparse
 import random
 from pathlib import Path
 from typing import Dict, Optional
-from utils.vis_usg import save_preview_panel  # add at top
+from utils.vis_usg import save_preview_panel
+from utils.redact import mask_scanner_header
 
 import cv2
 import numpy as np
@@ -146,6 +147,9 @@ def main():
         if img_raw is None or gt_raw is None:
             print(f"[WARN] Skipping unreadable pair: {ip}, {mp}")
             continue
+        # Drop the device header (patient name, ID, exam date) from anything drawn.
+        img_raw = mask_scanner_header(img_raw)
+        gt_raw = mask_scanner_header(gt_raw)
 
         img_t, gt_t, _ = ds[idx]
         logits = model(img_t.unsqueeze(0).to(device))[0].cpu()

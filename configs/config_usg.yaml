@@ -1,6 +1,6 @@
 # configs/config_usg.yaml
 seed: 42
-work_root: "/Users/saurav1/python/masters/arizona/2nd/fall/retina_ultrasound_annotation/work_dir"
+work_root: "work_dir"   # relative to where you run commands, or an absolute path
 
 
 data:
